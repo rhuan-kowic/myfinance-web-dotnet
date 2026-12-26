@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using myfinance_web_dotnet_domain.Entities;
 using myfinance_web_dotnet_service.Interfaces;
 
 namespace myfinance_web_dotnet.Controllers
@@ -40,7 +41,43 @@ namespace myfinance_web_dotnet.Controllers
             ViewBag.ListaPlanoConta = listaPlanoContaModel;
             return View();
         }
+        [HttpGet("Cadastrar/{id?}")]
+        public IActionResult Cadastrar(int? id)
+        {
+            if (id == null)
+                return View();
 
+            var planoConta = _planoContaService.RetornarRegistro(id.Value);
+            var model = new PlanoContaModel()
+            {
+                Id = planoConta.Id,
+                Descricao = planoConta.Descricao,
+                Tipo = planoConta.Tipo
+            };
+            return View(model);
+        }
 
+        [HttpPost("Cadastrar/{id?}")]
+        public IActionResult Cadastrar(PlanoContaModel model)
+        {
+            if (!ModelState.IsValid)
+                return View(model);
+
+            var planoConta = new PlanoConta()
+            {
+                Id = model.Id,
+                Descricao = model.Descricao,
+                Tipo = model.Tipo
+            };
+            _planoContaService.Cadastrar(planoConta);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet("Excluir/{id}")]
+        public IActionResult Excluir(int id)
+        {
+            _planoContaService.Excluir(id);
+            return RedirectToAction("Index");
+        }
     }
 }

@@ -1,0 +1,19 @@
+@model myfinance_web_dotnet.PlanoContaModel;
+@{
+    ViewData["Title"] = "Criar item de Plano de Conta";
+}
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <form asp-controller="PlanoConta" asp-action="Cadastrar" method="post">
+        <input type="hidden" asp-for="Id" /> <br />
+        <label>Descrição: </label><br>
+        <input type="text" asp-for="Descricao" required /> <br>
+        <br>
+        <label>Tipo: </label><br>
+        <label>@Html.RadioButtonFor(m => m.Tipo, "D")Despensa</label>
+        <label>@Html.RadioButtonFor(m => m.Tipo, "R")Receita</label>
+        <br><br>
+        <button type="submit" class="btn btn-block btn-success">Registrar</button>
+    </form>
+</div>
