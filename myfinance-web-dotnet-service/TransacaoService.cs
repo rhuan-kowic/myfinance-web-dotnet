@@ -38,10 +38,8 @@ namespace myfinance_web_dotnet_service
 
         public List<Transacao> ListarRegistros()
         {
-            var dbSet = _dbContext.Transacao;
-            return dbSet.ToList();
+            return _dbContext.Transacao.Include(x => x.PlanoConta).ToList();
         }
-
         public Transacao RetornarRegistro(int Id)
         {
             return _dbContext.Transacao.Where(x => x.Id == Id).First();
